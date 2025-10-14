@@ -1,0 +1,1248 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Your Service API",
+    "version": "1.0.0",
+    "description": "API generated from RequestHandler with method signature analysis",
+    "contact": {
+      "name": "Your Team",
+      "email": "your-team@company.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Development server"
+    },
+    {
+      "url": "https://api.yourcompany.com",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/api/v1/users": {
+      "get": {
+        "operationId": "getUsers",
+        "summary": "Get all users",
+        "description": "Get users for the Your Service API service",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServiceGetApiV1Users": []
+          }
+        ],
+        "x-scope": {
+          "name": "YourServiceGetApiV1Users",
+          "group": "YourService"
+        }
+      },
+      "post": {
+        "operationId": "createUser",
+        "summary": "Create a new user",
+        "description": "Create users for the Your Service API service",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServicePostApiV1Users": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/any"
+              }
+            }
+          }
+        },
+        "x-scope": {
+          "name": "YourServicePostApiV1Users",
+          "group": "YourService"
+        }
+      }
+    },
+    "/api/v1/users/{id}": {
+      "get": {
+        "operationId": "getUserById",
+        "summary": "Get user by ID",
+        "description": "Get {id}s for the Your Service API service",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Resource ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServiceGetApiV1Users{id}": []
+          }
+        ],
+        "x-scope": {
+          "name": "YourServiceGetApiV1Users{id}",
+          "group": "YourService"
+        }
+      },
+      "put": {
+        "operationId": "updateUser",
+        "summary": "Update user",
+        "description": "Update {id}s for the Your Service API service",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Resource ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServicePutApiV1Users{id}": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/any"
+              }
+            }
+          }
+        },
+        "x-scope": {
+          "name": "YourServicePutApiV1Users{id}",
+          "group": "YourService"
+        }
+      },
+      "delete": {
+        "operationId": "deleteUser",
+        "summary": "Delete user",
+        "description": "Delete {id}s for the Your Service API service",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Resource ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServiceDeleteApiV1Users{id}": []
+          }
+        ],
+        "x-scope": {
+          "name": "YourServiceDeleteApiV1Users{id}",
+          "group": "YourService"
+        }
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "operationId": "getProducts",
+        "summary": "Get all products",
+        "description": "Get products for the Your Service API service",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServiceGetApiV1Products": []
+          }
+        ],
+        "x-scope": {
+          "name": "YourServiceGetApiV1Products",
+          "group": "YourService"
+        }
+      },
+      "post": {
+        "operationId": "createProduct",
+        "summary": "Create a new product",
+        "description": "Create products for the Your Service API service",
+        "tags": [
+          "Products"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServicePostApiV1Products": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/any"
+              }
+            }
+          }
+        },
+        "x-scope": {
+          "name": "YourServicePostApiV1Products",
+          "group": "YourService"
+        }
+      }
+    },
+    "/api/v1/products/{id}": {
+      "get": {
+        "operationId": "getProductById",
+        "summary": "Get product by ID",
+        "description": "Get {id}s for the Your Service API service",
+        "tags": [
+          "{id}"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Resource ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServiceGetApiV1Products{id}": []
+          }
+        ],
+        "x-scope": {
+          "name": "YourServiceGetApiV1Products{id}",
+          "group": "YourService"
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "operationId": "getOrders",
+        "summary": "Get all orders",
+        "description": "Get orders for the Your Service API service",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServiceGetApiV1Orders": []
+          }
+        ],
+        "x-scope": {
+          "name": "YourServiceGetApiV1Orders",
+          "group": "YourService"
+        }
+      },
+      "post": {
+        "operationId": "createOrder",
+        "summary": "Create a new order",
+        "description": "Create orders for the Your Service API service",
+        "tags": [
+          "Orders"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServicePostApiV1Orders": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/any"
+              }
+            }
+          }
+        },
+        "x-scope": {
+          "name": "YourServicePostApiV1Orders",
+          "group": "YourService"
+        }
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "operationId": "getOrderById",
+        "summary": "Get order by ID",
+        "description": "Get {id}s for the Your Service API service",
+        "tags": [
+          "{id}"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "description": "Resource ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServiceGetApiV1Orders{id}": []
+          }
+        ],
+        "x-scope": {
+          "name": "YourServiceGetApiV1Orders{id}",
+          "group": "YourService"
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "summary": "Health check",
+        "description": "Check service health status",
+        "tags": [
+          "System"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/any"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "YourServiceGetApiV1Health": []
+          }
+        ],
+        "x-scope": {
+          "name": "YourServiceGetApiV1Health",
+          "group": "YourService"
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SuccessResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Operation success status"
+          },
+          "message": {
+            "type": "string",
+            "description": "Success message"
+          },
+          "data": {
+            "type": "object",
+            "description": "Response data"
+          }
+        },
+        "required": [
+          "success"
+        ]
+      },
+      "ValidationErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "ValidationError"
+            ],
+            "description": "Error type"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field name"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Validation error message"
+                }
+              },
+              "required": [
+                "field",
+                "message"
+              ]
+            },
+            "description": "Validation error details"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Error timestamp"
+          }
+        },
+        "required": [
+          "error",
+          "message",
+          "details",
+          "timestamp"
+        ]
+      },
+      "NotFoundResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "enum": [
+              "NotFound"
+            ],
+            "description": "Error type"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message"
+          },
+          "resource": {
+            "type": "string",
+            "description": "Resource type"
+          },
+          "id": {
+            "type": "string",
+            "description": "Resource ID"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Error timestamp"
+          }
+        },
+        "required": [
+          "error",
+          "message",
+          "timestamp"
+        ]
+      },
+      "IdParameter": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Resource ID"
+      },
+      "StringIdParameter": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Resource ID"
+      },
+      "PageParameter": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1,
+        "description": "Page number"
+      },
+      "LimitParameter": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 10,
+        "description": "Items per page"
+      },
+      "SortParameter": {
+        "type": "string",
+        "description": "Sort field and direction (e.g., \"name:asc\", \"createdAt:desc\")"
+      },
+      "SearchParameter": {
+        "type": "string",
+        "description": "Search query"
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Error type"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Error timestamp"
+          },
+          "code": {
+            "type": "integer",
+            "description": "Error code"
+          }
+        },
+        "required": [
+          "error",
+          "message",
+          "timestamp"
+        ]
+      },
+      "HealthCheckResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "unhealthy"
+            ],
+            "description": "Service health status"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Check timestamp"
+          },
+          "version": {
+            "type": "string",
+            "description": "Service version"
+          },
+          "uptime": {
+            "type": "number",
+            "description": "Service uptime in seconds"
+          }
+        },
+        "required": [
+          "status",
+          "timestamp"
+        ]
+      },
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Page number"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Items per page"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total number of items"
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Total number of pages"
+          }
+        },
+        "required": [
+          "page",
+          "limit",
+          "total",
+          "totalPages"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "email",
+          "createdAt"
+        ]
+      },
+      "Product": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "format": "float"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "price"
+        ]
+      },
+      "CreateUserRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "required": [
+          "username",
+          "email",
+          "password"
+        ]
+      },
+      "UpdateUserRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "oauth2": {
+        "type": "oauth2",
+        "description": "OAuth2 client credentials flow",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {}
+          }
+        }
+      },
+      "YourServiceGetApiV1Users": {
+        "type": "oauth2",
+        "description": "YourServiceGetApiV1Users access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServiceGetApiV1Users": "YourServiceGetApiV1Users access"
+            }
+          }
+        }
+      },
+      "YourServicePostApiV1Users": {
+        "type": "oauth2",
+        "description": "YourServicePostApiV1Users access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServicePostApiV1Users": "YourServicePostApiV1Users access"
+            }
+          }
+        }
+      },
+      "YourServiceGetApiV1Users{id}": {
+        "type": "oauth2",
+        "description": "YourServiceGetApiV1Users{id} access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServiceGetApiV1Users{id}": "YourServiceGetApiV1Users{id} access"
+            }
+          }
+        }
+      },
+      "YourServicePutApiV1Users{id}": {
+        "type": "oauth2",
+        "description": "YourServicePutApiV1Users{id} access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServicePutApiV1Users{id}": "YourServicePutApiV1Users{id} access"
+            }
+          }
+        }
+      },
+      "YourServiceDeleteApiV1Users{id}": {
+        "type": "oauth2",
+        "description": "YourServiceDeleteApiV1Users{id} access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServiceDeleteApiV1Users{id}": "YourServiceDeleteApiV1Users{id} access"
+            }
+          }
+        }
+      },
+      "YourServiceGetApiV1Products": {
+        "type": "oauth2",
+        "description": "YourServiceGetApiV1Products access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServiceGetApiV1Products": "YourServiceGetApiV1Products access"
+            }
+          }
+        }
+      },
+      "YourServicePostApiV1Products": {
+        "type": "oauth2",
+        "description": "YourServicePostApiV1Products access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServicePostApiV1Products": "YourServicePostApiV1Products access"
+            }
+          }
+        }
+      },
+      "YourServiceGetApiV1Products{id}": {
+        "type": "oauth2",
+        "description": "YourServiceGetApiV1Products{id} access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServiceGetApiV1Products{id}": "YourServiceGetApiV1Products{id} access"
+            }
+          }
+        }
+      },
+      "YourServiceGetApiV1Orders": {
+        "type": "oauth2",
+        "description": "YourServiceGetApiV1Orders access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServiceGetApiV1Orders": "YourServiceGetApiV1Orders access"
+            }
+          }
+        }
+      },
+      "YourServicePostApiV1Orders": {
+        "type": "oauth2",
+        "description": "YourServicePostApiV1Orders access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServicePostApiV1Orders": "YourServicePostApiV1Orders access"
+            }
+          }
+        }
+      },
+      "YourServiceGetApiV1Orders{id}": {
+        "type": "oauth2",
+        "description": "YourServiceGetApiV1Orders{id} access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServiceGetApiV1Orders{id}": "YourServiceGetApiV1Orders{id} access"
+            }
+          }
+        }
+      },
+      "YourServiceGetApiV1Health": {
+        "type": "oauth2",
+        "description": "YourServiceGetApiV1Health access",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/oauth2/token",
+            "scopes": {
+              "YourServiceGetApiV1Health": "YourServiceGetApiV1Health access"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "YourServiceGetApiV1Users": []
+    },
+    {
+      "YourServicePostApiV1Users": []
+    },
+    {
+      "YourServiceGetApiV1Users{id}": []
+    },
+    {
+      "YourServicePutApiV1Users{id}": []
+    },
+    {
+      "YourServiceDeleteApiV1Users{id}": []
+    },
+    {
+      "YourServiceGetApiV1Products": []
+    },
+    {
+      "YourServicePostApiV1Products": []
+    },
+    {
+      "YourServiceGetApiV1Products{id}": []
+    },
+    {
+      "YourServiceGetApiV1Orders": []
+    },
+    {
+      "YourServicePostApiV1Orders": []
+    },
+    {
+      "YourServiceGetApiV1Orders{id}": []
+    },
+    {
+      "YourServiceGetApiV1Health": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Users",
+      "description": "User management operations"
+    },
+    {
+      "name": "Products",
+      "description": "Product management operations"
+    },
+    {
+      "name": "Orders",
+      "description": "Order management operations"
+    }
+  ]
+}

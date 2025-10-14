@@ -1,0 +1,476 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API",
+    "version": "1.0.0",
+    "description": "Generated API specification"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Development server"
+    }
+  ],
+  "paths": {
+    "/api/v1/favourites": {
+      "get": {
+        "operationId": "get__api_v1_favourites",
+        "summary": "Get favourites",
+        "tags": [
+          "Favourites"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for GET /api/v1/favourites"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "post__api_v1_favourites",
+        "summary": "Create favourites",
+        "tags": [
+          "Favourites"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "name field"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "description field"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "description": "Request body for POST /api/v1/favourites"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for POST /api/v1/favourites"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created/updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for POST /api/v1/favourites"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/favourites/{id}": {
+      "get": {
+        "operationId": "get__api_v1_favourites__id_",
+        "summary": "Get favourites",
+        "tags": [
+          "Favourites"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Path parameter: id"
+          },
+          {
+            "name": "searchByName",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Query parameter: searchByName"
+          },
+          {
+            "name": "searchByDescription",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Query parameter: searchByDescription"
+          },
+          {
+            "name": "searchByOperationId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Query parameter: searchByOperationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for GET /api/v1/favourites/{id}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "put__api_v1_favourites__id_",
+        "summary": "Update favourites",
+        "tags": [
+          "Favourites"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Path parameter: id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "name field"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "description field"
+                  }
+                },
+                "description": "Request body for PUT /api/v1/favourites/{id}"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for PUT /api/v1/favourites/{id}"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created/updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for PUT /api/v1/favourites/{id}"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete__api_v1_favourites__id_",
+        "summary": "Delete favourites",
+        "tags": [
+          "Favourites"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Path parameter: id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for DELETE /api/v1/favourites/{id}"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Resource deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/favourites/{id}/items": {
+      "post": {
+        "operationId": "post__api_v1_favourites__id__items",
+        "summary": "Create items",
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Path parameter: id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "favouriteId": {
+                    "type": "number",
+                    "description": "favouriteId field"
+                  },
+                  "itemCode": {
+                    "type": "string",
+                    "description": "itemCode field"
+                  },
+                  "itemDescription": {
+                    "type": "string",
+                    "description": "itemDescription field"
+                  }
+                },
+                "required": [
+                  "favouriteId",
+                  "itemCode"
+                ],
+                "description": "Request body for POST /api/v1/favourites/{id}/items"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for POST /api/v1/favourites/{id}/items"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created/updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for POST /api/v1/favourites/{id}/items"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "get__api_v1_favourites__id__items",
+        "summary": "Get items",
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Path parameter: id"
+          },
+          {
+            "name": "favouriteId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Query parameter: favouriteId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for GET /api/v1/favourites/{id}/items"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/favourites/{id}/items/{itemCode}": {
+      "delete": {
+        "operationId": "delete__api_v1_favourites__id__items__itemCode_",
+        "summary": "Delete items",
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Path parameter: id"
+          },
+          {
+            "name": "itemCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Path parameter: itemCode"
+          },
+          {
+            "name": "favouriteId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Query parameter: favouriteId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for DELETE /api/v1/favourites/{id}/items/{itemCode}"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Resource deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "get__api_v1_health",
+        "summary": "Get health",
+        "tags": [
+          "Health"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response for GET /api/v1/health"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "statusCode": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "error",
+          "message",
+          "statusCode"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Favourites",
+      "description": "Favourites management operations"
+    },
+    {
+      "name": "Items",
+      "description": "Items management operations"
+    },
+    {
+      "name": "Health",
+      "description": "Health management operations"
+    }
+  ]
+}
