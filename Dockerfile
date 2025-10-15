@@ -1,11 +1,11 @@
-# Use Node.js 20 LTS as base image
+# Use Node.js 22 LTS as base image
 FROM node:22-alpine
 
 # Set working directory
 WORKDIR /app
 
-# Install yarn globally
-RUN npm install -g yarn
+# Check if yarn is available, install if not
+RUN yarn --version 2>/dev/null || npm install -g yarn
 
 # Copy package files
 COPY package.json yarn.lock ./
