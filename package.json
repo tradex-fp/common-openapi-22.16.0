@@ -1,5 +1,5 @@
 {
-  "name": "difisoft/common-openapi",
+  "name": "difisoft-common-openapi",
   "version": "22.16.0",
   "description": "TypeScript library for generating OpenAPI specifications from endpoint definitions",
   "main": "dist/index.js",
