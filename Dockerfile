@@ -1,6 +1,9 @@
 # Use Node.js 22 LTS as base image
 FROM node:22-alpine
 
+# Install git and other tools required for git dependencies
+RUN apk add --no-cache git openssh-client
+
 # Set working directory
 WORKDIR /app
 
