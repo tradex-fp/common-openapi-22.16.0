@@ -1,6 +1,6 @@
 {
   "name": "difisoft-nodejs-22-common-openapi-generator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TypeScript library for generating OpenAPI specifications from endpoint definitions",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -38,7 +38,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "common-model": "npm:difisoft-nodejs-22-common-model@^1.0.0",
+    "common-model": "npm:difisoft-nodejs-22-common-model@^1.0.1",
     "reflect-metadata": "^0.2.2"
   },
   "files": [
@@ -51,6 +51,6 @@
     "generate-openapi-v2": "./dist/cli/cli-v2.js"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   }
 }

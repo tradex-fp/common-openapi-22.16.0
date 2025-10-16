@@ -1107,10 +1107,10 @@ commander@^9.0.0:
   resolved "https://registry.npmjs.org/commander/-/commander-9.5.0.tgz"
   integrity sha512-KRs7WVDKg86PWiuAqhDrAQnTXZKraVcCc6vFdL14qrZ/DcWwuRo7VoiYXalXO7S5GKpqYiVEwCbgFDfxNHKJBQ==
 
-"common-model@npm:difisoft-nodejs-22-common-model@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.npmjs.org/difisoft-nodejs-22-common-model/-/difisoft-nodejs-22-common-model-1.0.0.tgz"
-  integrity sha512-LEcX9VA52ZqRKmcAMgnmw6GIgP2mFumZa3qRFhBeV7X5UZLuGDqqSp0QSivHGtyuBtGCNNSouFoofDQPD+ZjEw==
+"common-model@npm:difisoft-nodejs-22-common-model@^1.0.1":
+  version "1.0.1"
+  resolved "https://registry.npmjs.org/difisoft-nodejs-22-common-model/-/difisoft-nodejs-22-common-model-1.0.1.tgz"
+  integrity sha512-5vrMaHsQ5WCBBsGfVqLx6j+v5qF8Xk2qWZNuLQtgCfgkJxEEkwplBdrN0qVNZnsdgC6B/SkjTzrg1tjvGuHqKw==
   dependencies:
     log4js "^6.9.1"
     moment "^2.30.1"
