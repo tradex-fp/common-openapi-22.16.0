@@ -369,17 +369,88 @@ export class OpenApiGeneratorV2 {
   /**
    * Map TypeScript type to OpenAPI type
    */
-  private mapTypeToOpenApiType(tsType: string): string {
-    const type = tsType.toLowerCase();
+  private mapTypeToOpenApiType(tsType: string): any {
+    const type = tsType.trim();
     
-    if (type.includes('string')) return 'string';
-    if (type.includes('number') || type.includes('int') || type.includes('float')) return 'number';
-    if (type.includes('boolean')) return 'boolean';
-    if (type.includes('array') || type.includes('[]')) return 'array';
-    if (type.includes('object') || type.includes('{}')) return 'object';
+    // Handle union types (e.g., "string | number", "TypeA | TypeB")
+    if (type.includes('|')) {
+      return this.mapUnionType(type);
+    }
+    
+    // Handle array types (e.g., "string[]", "Array<string>")
+    if (type.includes('[]') || type.startsWith('Array<')) {
+      return this.mapArrayType(type);
+    }
+    
+    // Handle primitive types
+    const lowerType = type.toLowerCase();
+    if (lowerType.includes('string')) return 'string';
+    if (lowerType.includes('number') || lowerType.includes('int') || lowerType.includes('float')) return 'number';
+    if (lowerType.includes('boolean')) return 'boolean';
+    if (lowerType.includes('object') || lowerType.includes('{}')) return 'object';
+    if (lowerType.includes('null')) return 'null';
+    if (lowerType.includes('undefined')) return 'null'; // undefined maps to null in OpenAPI
+    
+    // Handle complex types (interfaces, classes) - return as object
+    if (type.includes('I') || type.includes('Model') || type.includes('Request') || type.includes('Response')) {
+      return 'object';
+    }
     
     // Default to string for unknown types
     return 'string';
+  }
+
+  /**
+   * Map union types to OpenAPI oneOf schema
+   */
+  private mapUnionType(unionType: string): any {
+    const types = unionType.split('|').map(t => t.trim());
+    
+    // Filter out null and undefined for cleaner schemas
+    const nonNullTypes = types.filter(t => 
+      !['null', 'undefined'].includes(t.toLowerCase())
+    );
+    
+    // If only one non-null type, return it directly
+    if (nonNullTypes.length === 1) {
+      return this.mapTypeToOpenApiType(nonNullTypes[0]);
+    }
+    
+    // If all remaining types are primitive, use oneOf
+    const primitiveTypes = nonNullTypes.filter(t => 
+      ['string', 'number', 'boolean'].includes(t.toLowerCase())
+    );
+    
+    if (primitiveTypes.length === nonNullTypes.length) {
+      // All primitive types - use oneOf
+      return {
+        oneOf: nonNullTypes.map(t => this.mapTypeToOpenApiType(t))
+      };
+    }
+    
+    // Mixed types - use oneOf with proper mapping
+    return {
+      oneOf: nonNullTypes.map(t => this.mapTypeToOpenApiType(t))
+    };
+  }
+
+  /**
+   * Map array types to OpenAPI array schema
+   */
+  private mapArrayType(arrayType: string): any {
+    // Extract the element type
+    let elementType = 'string'; // default
+    
+    if (arrayType.includes('[]')) {
+      elementType = arrayType.replace('[]', '').trim();
+    } else if (arrayType.startsWith('Array<')) {
+      elementType = arrayType.replace('Array<', '').replace('>', '').trim();
+    }
+    
+    return {
+      type: 'array',
+      items: this.mapTypeToOpenApiType(elementType)
+    };
   }
 
   /**

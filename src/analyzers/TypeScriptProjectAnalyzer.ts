@@ -672,6 +672,11 @@ export class TypeScriptProjectAnalyzer {
 
         const inputTypeString = inputType ? this.checker.typeToString(inputType) : 'unknown';
         
+        // Check for union types in input
+        if (inputTypeString.includes('|')) {
+          console.log(`🔗 [TypeScriptProjectAnalyzer] Detected input union type: ${inputTypeString}`);
+        }
+        
         // Handle Promise return types - extract the actual return type from Promise<T>
         let outputTypeString = this.checker.typeToString(returnType);
         let actualReturnType = returnType;
@@ -685,6 +690,11 @@ export class TypeScriptProjectAnalyzer {
             outputTypeString = this.checker.typeToString(actualReturnType);
             console.log(`🔄 [TypeScriptProjectAnalyzer] Unwrapped Promise type: ${outputTypeString}`);
           }
+        }
+        
+        // Check for union types
+        if (outputTypeString.includes('|')) {
+          console.log(`🔗 [TypeScriptProjectAnalyzer] Detected union type: ${outputTypeString}`);
         }
 
         // Extract input fields from interface
