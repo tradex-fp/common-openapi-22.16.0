@@ -51,6 +51,6 @@
     "generate-openapi-v2": "./dist/cli/cli-v2.js"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=20.0.0"
   }
 }

@@ -16,6 +16,11 @@ export interface MethodSignature {
     type: string;
     optional: boolean;
   }>;
+  outputFields: Array<{
+    name: string;
+    type: string;
+    optional: boolean;
+  }>;
 }
 
 export interface ParsedEndpoint {
@@ -31,6 +36,11 @@ export interface ParsedEndpoint {
   outputType: string;
   hasRequestBody: boolean;
   inputFields: Array<{
+    name: string;
+    type: string;
+    optional: boolean;
+  }>;
+  outputFields: Array<{
     name: string;
     type: string;
     optional: boolean;
@@ -272,7 +282,8 @@ export class TypeScriptProjectAnalyzer {
       inputType: methodSignature.inputType,
       outputType: methodSignature.outputType,
       hasRequestBody,
-      inputFields: methodSignature.inputFields
+      inputFields: methodSignature.inputFields,
+      outputFields: methodSignature.outputFields
     };
   }
 
@@ -326,7 +337,8 @@ export class TypeScriptProjectAnalyzer {
       methodName: handler,
       inputType: 'unknown',
       outputType: 'unknown',
-      inputFields: []
+      inputFields: [],
+      outputFields: []
     };
   }
 
@@ -659,21 +671,40 @@ export class TypeScriptProjectAnalyzer {
         }
 
         const inputTypeString = inputType ? this.checker.typeToString(inputType) : 'unknown';
-        const outputTypeString = this.checker.typeToString(returnType);
+        
+        // Handle Promise return types - extract the actual return type from Promise<T>
+        let outputTypeString = this.checker.typeToString(returnType);
+        let actualReturnType = returnType;
+        
+        // Check if return type is a Promise
+        if (outputTypeString.startsWith('Promise<')) {
+          // Extract the type parameter from Promise<T>
+          const promiseTypeArgs = (returnType as any).typeArguments;
+          if (promiseTypeArgs && promiseTypeArgs.length > 0) {
+            actualReturnType = promiseTypeArgs[0];
+            outputTypeString = this.checker.typeToString(actualReturnType);
+            console.log(`🔄 [TypeScriptProjectAnalyzer] Unwrapped Promise type: ${outputTypeString}`);
+          }
+        }
 
         // Extract input fields from interface
         const inputFields = this.extractInputFieldsFromType(inputType);
+        
+        // Extract output fields from the actual return type (not Promise)
+        const outputFields = this.extractInputFieldsFromType(actualReturnType);
 
         console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Method: ${methodName}`);
         console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Input type: ${inputTypeString}`);
         console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Output type: ${outputTypeString}`);
         console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Input fields: ${JSON.stringify(inputFields, null, 2)}`);
+        console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Output fields: ${JSON.stringify(outputFields, null, 2)}`);
 
         return {
           methodName,
           inputType: inputTypeString,
           outputType: outputTypeString,
-          inputFields
+          inputFields,
+          outputFields
         };
       }
     }

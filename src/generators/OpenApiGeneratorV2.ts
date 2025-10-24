@@ -333,6 +333,40 @@ export class OpenApiGeneratorV2 {
   }
 
   /**
+   * Generate response schema from output fields
+   */
+  private generateResponseSchema(endpoint: ParsedEndpoint): any {
+    if (!endpoint.outputFields || endpoint.outputFields.length === 0) {
+      return {
+        type: 'object',
+        description: `Response for ${endpoint.method.toUpperCase()} ${endpoint.path}`
+      };
+    }
+
+    // Generate properties schema from output fields
+    const properties: any = {};
+    const required: string[] = [];
+
+    endpoint.outputFields.forEach(field => {
+      properties[field.name] = {
+        type: this.mapTypeToOpenApiType(field.type),
+        description: `${field.name} field`
+      };
+
+      if (!field.optional) {
+        required.push(field.name);
+      }
+    });
+
+    return {
+      type: 'object',
+      properties,
+      required: required.length > 0 ? required : undefined,
+      description: `Response for ${endpoint.method.toUpperCase()} ${endpoint.path}`
+    };
+  }
+
+  /**
    * Map TypeScript type to OpenAPI type
    */
   private mapTypeToOpenApiType(tsType: string): string {
@@ -352,15 +386,15 @@ export class OpenApiGeneratorV2 {
    * Generate responses for endpoint
    */
   private generateResponses(endpoint: ParsedEndpoint): any {
+    // Generate schema from output fields
+    const responseSchema = this.generateResponseSchema(endpoint);
+    
     const responses: any = {
       '200': {
         description: 'Success',
         content: {
           'application/json': {
-            schema: {
-              type: 'object',
-              description: `Response for ${endpoint.method.toUpperCase()} ${endpoint.path}`
-            }
+            schema: responseSchema
           }
         }
       }
@@ -372,10 +406,7 @@ export class OpenApiGeneratorV2 {
         description: 'Resource created/updated successfully',
         content: {
           'application/json': {
-            schema: {
-              type: 'object',
-              description: `Response for ${endpoint.method.toUpperCase()} ${endpoint.path}`
-            }
+            schema: responseSchema
           }
         }
       };
