@@ -272,6 +272,52 @@ export class OpenApiGeneratorV2 {
     console.log(`🔧 [OpenApiGeneratorV2] All input fields: ${JSON.stringify(endpoint.inputFields, null, 2)}`);
     console.log(`🔧 [OpenApiGeneratorV2] Path parameters to exclude: ${endpoint.pathParameters.join(', ')}`);
     
+    // Handle union types first
+    if (endpoint.inputUnionTypes && endpoint.inputUnionTypes.length > 0) {
+      console.log(`🔗 [OpenApiGeneratorV2] Generating oneOf request body for ${endpoint.inputUnionTypes.length} union types`);
+      
+      const oneOfSchemas = endpoint.inputUnionTypes.map(unionType => {
+        // Filter out path parameters
+        const requestBodyFields = unionType.fields.filter(field => 
+          !endpoint.pathParameters.includes(field.name)
+        );
+
+        const properties: any = {};
+        const required: string[] = [];
+
+        requestBodyFields.forEach(field => {
+          const mappedType = this.mapTypeToOpenApiType(field.type);
+          properties[field.name] = {
+            type: mappedType,
+            description: `${field.name} field`
+          };
+
+          if (!field.optional) {
+            required.push(field.name);
+          }
+        });
+
+        return {
+          type: 'object',
+          properties,
+          required: required.length > 0 ? required : undefined,
+          description: `Request type: ${unionType.typeName}`
+        };
+      });
+
+      return {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              oneOf: oneOfSchemas,
+              description: `Request body for ${endpoint.method.toUpperCase()} ${endpoint.path} (union type)`
+            }
+          }
+        }
+      };
+    }
+    
     // Get input fields that are not path parameters
     const requestBodyFields = endpoint.inputFields.filter(field => 
       !endpoint.pathParameters.includes(field.name)
@@ -336,6 +382,40 @@ export class OpenApiGeneratorV2 {
    * Generate response schema from output fields
    */
   private generateResponseSchema(endpoint: ParsedEndpoint): any {
+    // Handle union types first
+    if (endpoint.outputUnionTypes && endpoint.outputUnionTypes.length > 0) {
+      console.log(`🔗 [OpenApiGeneratorV2] Generating oneOf schema for ${endpoint.outputUnionTypes.length} union types`);
+      
+      const oneOfSchemas = endpoint.outputUnionTypes.map(unionType => {
+        const properties: any = {};
+        const required: string[] = [];
+
+        unionType.fields.forEach(field => {
+          properties[field.name] = {
+            type: this.mapTypeToOpenApiType(field.type),
+            description: `${field.name} field`
+          };
+
+          if (!field.optional) {
+            required.push(field.name);
+          }
+        });
+
+        return {
+          type: 'object',
+          properties,
+          required: required.length > 0 ? required : undefined,
+          description: `Response type: ${unionType.typeName}`
+        };
+      });
+
+      return {
+        oneOf: oneOfSchemas,
+        description: `Response for ${endpoint.method.toUpperCase()} ${endpoint.path} (union type)`
+      };
+    }
+
+    // Handle regular fields
     if (!endpoint.outputFields || endpoint.outputFields.length === 0) {
       return {
         type: 'object',

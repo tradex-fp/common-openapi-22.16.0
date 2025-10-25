@@ -21,6 +21,22 @@ export interface MethodSignature {
     type: string;
     optional: boolean;
   }>;
+  inputUnionTypes?: Array<{
+    typeName: string;
+    fields: Array<{
+      name: string;
+      type: string;
+      optional: boolean;
+    }>;
+  }>;
+  outputUnionTypes?: Array<{
+    typeName: string;
+    fields: Array<{
+      name: string;
+      type: string;
+      optional: boolean;
+    }>;
+  }>;
 }
 
 export interface ParsedEndpoint {
@@ -44,6 +60,22 @@ export interface ParsedEndpoint {
     name: string;
     type: string;
     optional: boolean;
+  }>;
+  inputUnionTypes?: Array<{
+    typeName: string;
+    fields: Array<{
+      name: string;
+      type: string;
+      optional: boolean;
+    }>;
+  }>;
+  outputUnionTypes?: Array<{
+    typeName: string;
+    fields: Array<{
+      name: string;
+      type: string;
+      optional: boolean;
+    }>;
   }>;
 }
 
@@ -283,7 +315,9 @@ export class TypeScriptProjectAnalyzer {
       outputType: methodSignature.outputType,
       hasRequestBody,
       inputFields: methodSignature.inputFields,
-      outputFields: methodSignature.outputFields
+      outputFields: methodSignature.outputFields,
+      inputUnionTypes: methodSignature.inputUnionTypes,
+      outputUnionTypes: methodSignature.outputUnionTypes
     };
   }
 
@@ -702,19 +736,27 @@ export class TypeScriptProjectAnalyzer {
         
         // Extract output fields from the actual return type (not Promise)
         const outputFields = this.extractInputFieldsFromType(actualReturnType);
+        
+        // Extract union types for input and output
+        const inputUnionTypes = inputType ? this.extractUnionTypes(inputType) : [];
+        const outputUnionTypes = this.extractUnionTypes(actualReturnType);
 
         console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Method: ${methodName}`);
         console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Input type: ${inputTypeString}`);
         console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Output type: ${outputTypeString}`);
         console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Input fields: ${JSON.stringify(inputFields, null, 2)}`);
         console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Output fields: ${JSON.stringify(outputFields, null, 2)}`);
+        console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Input union types: ${JSON.stringify(inputUnionTypes, null, 2)}`);
+        console.log(`🔍 [TypeScriptProjectAnalyzer] analyzeClassMethod - Output union types: ${JSON.stringify(outputUnionTypes, null, 2)}`);
 
         return {
           methodName,
           inputType: inputTypeString,
           outputType: outputTypeString,
           inputFields,
-          outputFields
+          outputFields,
+          inputUnionTypes: inputUnionTypes.length > 0 ? inputUnionTypes : undefined,
+          outputUnionTypes: outputUnionTypes.length > 0 ? outputUnionTypes : undefined
         };
       }
     }
@@ -729,8 +771,18 @@ export class TypeScriptProjectAnalyzer {
 
     const fields: Array<{name: string; type: string; optional: boolean}> = [];
     
+    if (type.isUnion()) {
+      console.log("🔗 [TypeScriptProjectAnalyzer] Processing union type with", (type as ts.UnionType).types.length, "types");
+      const unionTypes = (type as ts.UnionType).types;
+      
+      // For union types, return empty fields array as we'll handle this separately
+      // The union type information will be captured in the method signature
+      console.log(`🔗 [TypeScriptProjectAnalyzer] Union type detected, returning empty fields for separate handling`);
+      return [];
+    }
     // Get all properties including inherited ones
     const properties = this.checker.getPropertiesOfType(type);
+    console.log("properties", properties);
     
     // If no properties found, try to find the type by name in source files
     // This handles cases where the type resolution from method parameters fails
@@ -784,6 +836,31 @@ export class TypeScriptProjectAnalyzer {
 
     console.log(`🔍 [TypeScriptProjectAnalyzer] Extracted fields: ${fields.map(f => f.name).join(', ')}`);
     return fields;
+  }
+
+  /**
+   * Extract union types from a TypeScript type
+   */
+  private extractUnionTypes(type: ts.Type): Array<{typeName: string; fields: Array<{name: string; type: string; optional: boolean}>}> {
+    if (!type.isUnion()) {
+      return [];
+    }
+
+    const unionTypes = (type as ts.UnionType).types;
+    const unionTypeInfo: Array<{typeName: string; fields: Array<{name: string; type: string; optional: boolean}>}> = [];
+
+    for (const unionType of unionTypes) {
+      const typeName = this.checker.typeToString(unionType);
+      const fields = this.extractFieldsFromResolvedType(unionType);
+      
+      unionTypeInfo.push({
+        typeName,
+        fields
+      });
+    }
+
+    console.log(`🔗 [TypeScriptProjectAnalyzer] Extracted ${unionTypeInfo.length} union types`);
+    return unionTypeInfo;
   }
 
   /**
